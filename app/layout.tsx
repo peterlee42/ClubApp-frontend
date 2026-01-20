@@ -2,6 +2,16 @@
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import type { ReactNode } from "react";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+  NavigationMenuViewport,
+} from "@/components/ui/navigation-menu"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +32,47 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {children}
+        <>
+          <NavigationMenu>
+            <NavigationMenuList>
+              <NavigationMenuItem>
+                <NavigationMenuTrigger>Clubs</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className="grid gap-3 p-4 md:w-[400px] lg:w-[500px] md:grid-cols-2">
+                    <li className="rounded-md p-3 hover:bg-accent">
+                      <NavigationMenuLink 
+                        href="/clubs/one" 
+                        className="block text-sm text-medium"
+                      >
+                        Create Club
+                      </NavigationMenuLink>
+                      <p className="text-sm text-muted-foreground">Short description here.</p>
+                    </li>
+                    <li className="rounded-md p-3 hover:bg-accent">
+                      <NavigationMenuLink 
+                        href="/clubs/two" 
+                        className="block text-sm text-medium"
+                      >
+                        Browse Clubs
+                      </NavigationMenuLink>
+                      <p className="block text-sm text-muted-foreground">Another description.</p>
+                    </li>
+                  </ul>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <NavigationMenuLink
+                  href="/events"
+                  className={navigationMenuTriggerStyle()}
+                >
+                  Events
+                </NavigationMenuLink>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+          {children}
+        </>
       </body>
     </html>
   );
