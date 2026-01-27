@@ -2,6 +2,22 @@
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import type { ReactNode } from "react";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+  NavigationMenuViewport,
+} from "@/components/ui/navigation-menu";
+import { 
+  HomeIcon,
+  UserGroupIcon,
+  CalendarIcon,
+  HeartIcon,
+  UserCircleIcon } from "@heroicons/react/24/outline";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +38,79 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {children}
+        <>
+          <div className="w-full flex justify-between items-center px-4 py-2 border-b">
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuLink
+                    href="/"
+                    className={`${navigationMenuTriggerStyle()} flex items-center gap-2`}
+                  >
+                    <HomeIcon className="h-4 w-4"/> Home
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className='flex items-center gap-2'>
+                      <UserGroupIcon className="h-4 w-4"/> Clubs
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid gap-3 p-4 md:w-[400px] lg:w-[500px] md:grid-cols-2">
+                      <li className="rounded-md p-3 hover:bg-accent">
+                        <NavigationMenuLink 
+                          href="/clubs/one" 
+                          className="block text-sm text-bold"
+                        >
+                          Create Club
+                        </NavigationMenuLink>
+                        <p className="text-sm text-muted-foreground">Short description here.</p>
+                      </li>
+                      <li className="rounded-md p-3 hover:bg-accent">
+                        <NavigationMenuLink 
+                          href="/clubs/two" 
+                          className="block text-sm text-bold"
+                        >
+                          Browse Clubs
+                        </NavigationMenuLink>
+                        <p className="block text-sm text-muted-foreground">Another description.</p>
+                      </li>
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuLink
+                    href="/events"
+                    className={`${navigationMenuTriggerStyle()} flex items-center gap-2`}
+                  >
+                    <CalendarIcon className="h-4 w-4"/> Events
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuLink
+                    href="/following"
+                    className={`${navigationMenuTriggerStyle()} flex items-center gap-2`}
+                  >
+                    <HeartIcon className="h-4 w-4" /> Following
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuLink
+                    href="/profile"
+                    className={`${navigationMenuTriggerStyle()} flex items-center gap-2`}
+                  >
+                    Profile <UserCircleIcon className="h-6 w-6" /> 
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
+          {children}
+        </>
       </body>
     </html>
   );
