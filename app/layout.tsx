@@ -60,24 +60,24 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                   <ul className='grid gap-3 p-4 md:w-100 lg:w-125 md:grid-cols-2'>
                     <li className='rounded-md p-3 hover:bg-accent'>
                       <NavigationMenuLink
-                        href='/clubs/one'
+                        href='/clubs/following'
                         className='block text-sm text-bold'
                       >
                         Create Club
                       </NavigationMenuLink>
                       <p className='text-sm text-muted-foreground'>
-                        Short description here.
+                        Create your own club.
                       </p>
                     </li>
                     <li className='rounded-md p-3 hover:bg-accent'>
                       <NavigationMenuLink
-                        href='/clubs/two'
+                        href='/clubs/discover'
                         className='block text-sm text-bold'
                       >
-                        Browse Clubs
+                        Discover Clubs
                       </NavigationMenuLink>
                       <p className='block text-sm text-muted-foreground'>
-                        Another description.
+                        Discover new clubs to join.
                       </p>
                     </li>
                   </ul>
